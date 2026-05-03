@@ -1,6 +1,6 @@
 # CS 228 Assignment 2
 
-This project implements a clean-label poisoning attack on a four-class CIFAR-10 subset, following the assignment prompt.
+This project implements a clean-label poisoning attack on a four-class CIFAR-10 subset.
 
 The default implementation uses the canonical CIFAR-10 dataset through torchvision:
 
@@ -44,17 +44,6 @@ python clean_label_poison_cifar10.py \
   --snapshot-every 5
 ```
 
-Higher-effort run for the final submission:
-
-```bash
-python clean_label_poison_cifar10.py \
-  --images-per-class 500 \
-  --val-per-class 100 \
-  --test-images-per-class 250 \
-  --clean-epochs 12 \
-  --poisoned-epochs 12 \
-  --poison-iters 200
-```
 
 The default classes are `airplane`, `automobile`, `cat`, and `dog`, with `cat` as the target class and `dog` as the base class. You can change them:
 
@@ -71,8 +60,6 @@ By default, the script reserves a target-class candidate pool and then selects 1
 
 Each run creates a timestamped folder under `outputs/` containing:
 
-- `report.md`: the brief report with metrics, target predictions, discussion, and embedded plots.
-- `report.tex` and `report.pdf`: LaTeX report source and compiled PDF when `pdflatex` is available.
 - `metrics.json`: all numeric results, predictions, confusion matrices, and per-class reports.
 - `poison_evolution.png`: poison images over optimization iterations.
 - `final_poisons.png`: final poison images.
@@ -82,8 +69,3 @@ Each run creates a timestamped folder under `outputs/` containing:
 - `poison_feature_losses.png`: feature-collision loss during poison generation.
 - `held_out_targets.png` and `base_images.png`: the selected target and base images.
 
-Submit `clean_label_poison_cifar10.py` plus the generated `outputs/run_*/report.pdf` and figures for the assignment.
-
-## Notes
-
-The attack is stochastic. If few or no targets flip to the base class, try increasing `--poison-iters`, `--poison-epsilon`, or `--poisoned-epochs`. A larger poison radius tends to make attacks stronger but more visibly changes the base image.
