@@ -1,0 +1,51 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local optional report writers (not published; keep a private copy on your machine)
+report_generation.py
+
+# Datasets and caches
+data/
+.kagglehub-cache/
+.matplotlib-cache/
+
+# Experiment runs (metrics, figures, report.md, report.tex, report.pdf, etc.)
+outputs/
+
+# LaTeX / pdflatex noise (e.g. if you compile in the repo root)
+texput.log
+*.aux
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Checkpoints & large artifacts
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+REPORT_TEMPLATE.md
